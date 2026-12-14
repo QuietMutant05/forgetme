@@ -1,0 +1,98 @@
+{
+  "setup": {
+    "listings": 36372,
+    "classes": 212,
+    "users": 2000,
+    "member_rows": 21814,
+    "stranger_rows": 7298,
+    "forgotten_users": 100,
+    "forgotten_rows": 1808,
+    "seed": 7
+  },
+  "configs": {
+    "single model": {
+      "shards": 1,
+      "train_seconds": 25.5,
+      "accuracy_on_strangers": 0.9308,
+      "accuracy_after_forgetting": 0.9292,
+      "seconds_per_deletion": 26.86,
+      "attack_before_deletion": {
+        "raw": {
+          "forgotten_vs_strangers": 0.875,
+          "kept_members_vs_strangers": 0.882
+        },
+        "calibrated": {
+          "forgotten_vs_strangers": 0.984,
+          "kept_members_vs_strangers": 0.971
+        }
+      },
+      "attack_after_unlearning": {
+        "raw": {
+          "forgotten_vs_strangers": 0.506,
+          "kept_members_vs_strangers": 0.888
+        },
+        "calibrated": {
+          "forgotten_vs_strangers": 0.539,
+          "kept_members_vs_strangers": 0.976
+        }
+      },
+      "identical_to_retrain_from_scratch": true
+    },
+    "SISA 5 shards": {
+      "shards": 5,
+      "train_seconds": 21.1,
+      "accuracy_on_strangers": 0.9055,
+      "accuracy_after_forgetting": 0.9022,
+      "seconds_per_deletion": 4.96,
+      "attack_before_deletion": {
+        "raw": {
+          "forgotten_vs_strangers": 0.683,
+          "kept_members_vs_strangers": 0.714
+        },
+        "calibrated": {
+          "forgotten_vs_strangers": 0.905,
+          "kept_members_vs_strangers": 0.87
+        }
+      },
+      "attack_after_unlearning": {
+        "raw": {
+          "forgotten_vs_strangers": 0.508,
+          "kept_members_vs_strangers": 0.72
+        },
+        "calibrated": {
+          "forgotten_vs_strangers": 0.567,
+          "kept_members_vs_strangers": 0.868
+        }
+      },
+      "identical_to_retrain_from_scratch": true
+    },
+    "SISA 10 shards": {
+      "shards": 10,
+      "train_seconds": 20.3,
+      "accuracy_on_strangers": 0.8787,
+      "accuracy_after_forgetting": 0.872,
+      "seconds_per_deletion": 2.09,
+      "attack_before_deletion": {
+        "raw": {
+          "forgotten_vs_strangers": 0.637,
+          "kept_members_vs_strangers": 0.669
+        },
+        "calibrated": {
+          "forgotten_vs_strangers": 0.774,
+          "kept_members_vs_strangers": 0.731
+        }
+      },
+      "attack_after_unlearning": {
+        "raw": {
+          "forgotten_vs_strangers": 0.511,
+          "kept_members_vs_strangers": 0.673
+        },
+        "calibrated": {
+          "forgotten_vs_strangers": 0.556,
+          "kept_members_vs_strangers": 0.728
+        }
+      },
+      "identical_to_retrain_from_scratch": true
+    }
+  }
+}

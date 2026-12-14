@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ForgetMe · see what an AI did with your data</title>
+<meta name="description" content="A privacy control center for AI apps: see what an AI used your data for and for how long, set expiring permissions, and make it forget you with a signed proof.">
+<link rel="stylesheet" href="/static/macui.css">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2330b158'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V9z' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+<nav class="menubar">
+  <svg class="glyph" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#30b158"/><path d="M16 6l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V9z" fill="#fff"/></svg>
+  <span class="app">ForgetMe</span>
+  <button class="m" data-open="w-welcome">About</button>
+  <button class="m" data-open="w-how">How it works</button>
+  <button class="m" data-open="w-upload">Upload</button>
+  <a class="m" href="https://github.com/QuietMutant05/forgetme" target="_blank" rel="noopener">GitHub</a>
+  <div class="right"><span id="mbDay">Day 1</span><span id="clock"></span></div>
+</nav>
+
+<main class="desk-wrap">
+  <header class="hero">
+    <div>
+      <h1>See what an AI did with your data.<br>Then make it forget you.</h1>
+      <p>You're a seller on <b>ShopAI</b>, a sample AI shopping assistant with 30 other sellers. Every use of your files is checked against your permissions and written to a tamper-proof ledger. "Forget me" removes your files from storage, search and the trained AI model, then proves it.</p>
+    </div>
+    <div class="cta">
+      <button class="btn primary" id="startBtn">Load sample files</button>
+      <button class="btn" data-open="w-upload">Upload your own</button>
+      <button class="btn" id="endBtn" title="Delete this session's data now">End session</button>
+    </div>
+  </header>
+
+  <section class="desk">
+    <article class="w s">
+      <h3><span class="ico" style="background:#0a84ff">◔</span>Your data</h3>
+      <div class="body" style="flex-direction:row;align-items:center">
+        <div id="ring"></div>
+        <div class="legend" style="flex-direction:column;gap:6px" id="ringLegend"></div>
+      </div>
+    </article>
+
+    <article class="w wide">
+      <h3><span class="ico" style="background:#30b158">✓</span>Permissions</h3>
+      <div class="body">
+        <div class="spread"><span class="faint">Each permission ends by itself. When it ends, your files leave that use.</span>
+          <div class="seg" id="daysSeg" title="How long a new permission lasts"><button data-d="7">7 days</button><button class="on" data-d="14">14</button><button data-d="30">30</button><button data-d="90">90</button></div></div>
+        <div id="perms" class="list"></div>
+      </div>
+    </article>
+
+    <article class="w wide">
+      <h3><span class="ico" style="background:#8e8e93">⌕</span>Ask the AI about your files</h3>
+      <div class="body">
+        <form class="search" id="askForm"><span>⌕</span><input id="askQ" placeholder="Search your files, e.g. wooden bed frame" autocomplete="off"><button class="btn small primary">Search</button></form>
+        <div id="askOut" class="scroll" style="flex:1"><div class="faint">The AI may only search your files while the Search permission is on. Try it with Search off too.</div></div>
+      </div>
+    </article>
+
+    <article class="w s">
+      <div class="cal"><div class="calTop">SIMULATED DAY</div><div class="calNum" id="dayNum">1</div></div>
+      <div class="body" style="margin-top:6px">
+        <input type="range" id="jump" min="1" max="60" value="10">
+        <div class="spread"><span class="faint" id="jumpLbl">+10 days</span><button class="btn small primary" id="jumpBtn">Jump ahead</button></div>
+        <button class="btn small" id="jobsBtn">Run tonight's AI jobs</button>
+      </div>
+    </article>
+
+    <article class="w s">
+      <h3><span class="ico" style="background:#ff9f0a">◠</span>Does it still remember you?</h3>
+      <div class="body" style="align-items:center;gap:2px">
+        <div id="gauge" style="width:100%;display:flex;justify-content:center"></div>
+        <div class="faint" id="gaugeNote" style="text-align:center">Load sample files to see this.</div>
+      </div>
+    </article>
+
+    <article class="w s" id="ledgerW">
+      <h3><span class="ico" style="background:#5e5ce6">⛓</span>Ledger health</h3>
+      <div class="body" style="align-items:center;text-align:center">
+        <div id="lock" class="lock"></div>
+        <div id="ledgerTxt" class="muted" style="font-size:13px"></div>
+        <button class="btn small" id="tamperBtn">Try tampering</button>
+      </div>
+    </article>
+
+    <article class="w s">
+      <h3><span class="ico" style="background:#ff453a">!</span>Personal info found</h3>
+      <div class="body" id="piiBox"><div class="faint">Nothing scanned yet.</div></div>
+    </article>
+
+    <article class="w l">
+      <h3><span class="ico" style="background:#0a84ff">≋</span>Activity <span class="pill r" id="blockedPill" style="margin-left:auto;display:none"></span></h3>
+      <div class="body scroll" id="feed"></div>
+    </article>
+
+    <article class="w m">
+      <h3><span class="ico" style="background:#40c8e0">▦</span>Where your files are</h3>
+      <div class="body scroll" id="files"></div>
+    </article>
+
+    <article class="w m forget">
+      <h3><span class="ico" style="background:#ff453a">⌫</span>Forget me</h3>
+      <div class="body" id="forgetBox">
+        <div class="muted">Delete your files from storage, the search index and the trained model. Only the part of the model that learned from you is retrained, then five checks run and you get a signed certificate.</div>
+        <button class="btn danger" id="forgetBtn">Forget me</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="section">
+    <h2>Why I built it</h2>
+    <div class="cards">
+      <div class="card"><h4>The problem</h4><p>When you upload data to an AI app, you can't see what it was used for, how long it is kept, or whether "delete my account" removes it from the trained model. Usually it doesn't: the model keeps what it learned.</p></div>
+      <div class="card"><h4>Who it's for</h4><p>Any company building AI on user data: a chatbot that learns from chats, a shopping assistant, a health or fintech app. Users get a dashboard they can trust. Privacy teams get an audit trail and deletion proofs for every request.</p></div>
+      <div class="card"><h4>Impact</h4><p>Laws like India's Digital Personal Data Protection Act 2023 and Europe's GDPR give people the right to have their data erased. ForgetMe turns that right into something an app can do in seconds and prove, instead of retraining the whole model.</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <h2>Tested on 36,372 real product listings</h2>
+    <div class="cards">
+      <div class="card"><h4>10x faster deletion</h4><p>Retraining one full model to forget 100 users took 26.9 seconds per request. Splitting the model into 10 independent parts took 2.1 seconds, because only the part that saw the user is retrained.</p></div>
+      <div class="card"><h4>It really forgets</h4><p>A membership attack could pick out the 100 users' data with AUC 0.984 before deletion. After deletion it scored 0.539, close to a coin flip, and the result matched retraining from scratch exactly.</p></div>
+      <div class="card"><h4>The honest trade-off</h4><p>More parts means faster forgetting but a weaker model: accuracy went from 93.1% (one model) to 90.5% (5 parts) and 87.9% (10 parts). You choose the balance.</p></div>
+    </div>
+  </section>
+  <footer class="foot">Built by Sahil Kulhari · Sample data: Wayfair WANDS product listings (MIT license) · Your uploads stay in this browser session's memory and are wiped after 30 minutes idle, or when you press End session.</footer>
+</main>
+
+<div class="veil" id="w-welcome"><div class="win"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="t">Welcome to ForgetMe</div></div><div class="wb">
+  <h2>Your privacy control center for AI</h2>
+  <p>AI apps learn from what you give them. ForgetMe shows exactly what happened to your data and lets you take it back, with proof.</p>
+  <ol class="steps">
+    <li><div><b>Load sample files</b> (14 product listings and a delivery note with personal details), or upload your own text files.</div></li>
+    <li><div><b>Set permissions</b> for search, model training and statistics, each for a number of days.</div></li>
+    <li><div><b>Use the AI</b> and run tonight's jobs. Watch the activity feed and the memory gauge.</div></li>
+    <li><div><b>Jump ahead in time.</b> Expired permissions remove your files from that use, and later jobs are blocked.</div></li>
+    <li><div><b>Press Forget me.</b> Download the signed certificate, then try tampering with the ledger.</div></li>
+  </ol>
+  <p class="faint">No sign-up. Everything you do stays in this session's memory and is wiped when you leave.</p>
+  <div class="row" style="margin-top:12px"><button class="btn primary" id="welcomeStart" data-close>Load sample files and start</button><button class="btn" data-close>Just look around</button></div>
+</div></div></div>
+
+<div class="veil" id="w-upload"><div class="win"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="t">Upload</div></div><div class="wb">
+  <h2>Add your own files</h2>
+  <p class="muted">Text files only, up to 10 files of 50 KB. They stay in this session's memory and are scanned for personal info (email, phone, PAN, Aadhaar, card numbers, UPI IDs).</p>
+  <form id="upForm">
+    <label class="drop" id="drop"><input type="file" id="upFiles" multiple accept=".txt,.md,.csv,.json,.log,text/plain"><span id="dropTxt">Choose files or drop them here</span></label>
+    <p class="faint" style="margin:10px 0 4px">Or paste some text</p>
+    <textarea class="field" id="upText" rows="4" placeholder="e.g. Ship to Rahul, phone 98765 43210, rahul@example.com"></textarea>
+    <div class="row" style="margin-top:12px"><button class="btn primary">Upload</button><button type="button" class="btn" data-close>Cancel</button></div>
+  </form>
+</div></div></div>
+
+<div class="veil" id="w-cert"><div class="win"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="t">Deletion certificate</div></div><div class="wb" id="certBody"></div></div></div>
+
+<div class="veil" id="w-how"><div class="win"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="t">How it works</div></div><div class="wb">
+  <h2>Under the hood</h2>
+  <h4>Permissions bound to a purpose</h4>
+  <p>Every read of your data names a purpose (search, training or statistics). If you haven't allowed that purpose right now, the read is blocked and the attempt is logged. Data given for search can't quietly be used for training.</p>
+  <h4>A ledger nobody can rewrite</h4>
+  <p>Every event is chained to the one before it with SHA-256 hashes, and a Merkle root summarises the whole history. Changing or deleting any past event breaks the chain, which is exactly what "Try tampering" shows. File names are stored only as salted hashes.</p>
+  <h4>Forgetting inside the model</h4>
+  <p>The model is split into 5 parts, and each seller's data only ever trains one part (SISA training). To forget you, only that part is retrained without your data, so the result is identical to never having seen you, at a fraction of the cost.</p>
+  <h4>Checking that it worked</h4>
+  <p>After deletion: no raw files left, no search index entries left, searching with your files' exact text finds nothing, no model part holds your data, and the ledger still verifies. A membership attack then measures how strongly the model still recognises your files compared with files it never saw.</p>
+  <h4>Proof you can keep</h4>
+  <p>The results are signed with HMAC-SHA256. Change one number in the certificate and the signature check fails.</p>
+</div></div></div>
+
+<script src="/static/macui.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
