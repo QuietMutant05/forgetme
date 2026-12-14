@@ -1,0 +1,9 @@
+[project]
+name = "forgetme"
+version = "0.1.0"
+description = "A privacy ledger for AI apps: tracks what was done with each user's data, enforces consent and retention, and proves deletion with machine unlearning"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

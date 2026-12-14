@@ -1,0 +1,22 @@
+.cal{border-radius:14px;overflow:hidden;text-align:center;background:var(--glass2);border:1px solid var(--line)}
+.calTop{background:var(--red);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 0}
+.calNum{font-size:38px;font-weight:700;line-height:1.25}
+.perm{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center}
+.perm .pi{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:14px}
+.perm .pd{font-size:12px;color:var(--text2)}
+.perm .bar{margin-top:5px;height:5px}
+.feed-item{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:start;padding:7px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.feed-item .dot{width:8px;height:8px;border-radius:50%;margin-top:6px}
+.feed-item.bad{color:var(--red)}
+.feed-item .d{font-size:11px;color:var(--text3);white-space:nowrap}
+.file{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.file .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.loc{display:flex;gap:4px}.loc span{font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(120,120,128,.15);color:var(--text3)}
+.loc span.on{background:rgba(10,132,255,.16);color:var(--accent)}
+.lock{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;color:#fff;transition:background .3s}
+.drop{display:block;border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;color:var(--text2)}
+.drop.over{border-color:var(--accent);background:rgba(10,132,255,.08)}
+.drop input{display:none}
+.check{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.hit{padding:8px 10px;border-radius:12px;background:var(--glass2);border:1px solid var(--line);margin-bottom:6px;font-size:13px}
+.w.forget{border-color:rgba(255,69,58,.35)}

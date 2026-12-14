@@ -1,0 +1,8 @@
+# Only what the web app needs (used by the Dockerfile / Hugging Face Space)
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
